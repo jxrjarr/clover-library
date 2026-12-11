@@ -5,7 +5,10 @@
    here is instant. A change updates that copy at once, so the page reacts straight away,
    then goes to the server in the background, one at a time and in order. If the server
    says no, the member is told and the page is put back in step with what MySQL holds.
-   Signing in and the account settings wait for the server's answer, so they return promises. */
+   Signing in and the account settings wait for the server's answer, so they return promises.
+
+   A copy with no PHP behind it (the GitHub Pages site) loads js/local.js, which answers the same
+   requests from this browser's own storage and makes window.FolioBoot. call() then goes there. */
 (function () {
   'use strict';
   const F = window.Folio, U = F.util, B = F.books;
@@ -28,7 +31,8 @@
   /* ---------- Talking to the server ---------- */
   const OFFLINE = 'Clover Library cannot reach its server. Check that Apache and MySQL are running in the XAMPP Control Panel.';
   function call(method, path, body) {
-    const o = { method: method, credentials: 'same-origin', cache: 'no-store', headers: {} };
+    if (F.local) return F.local.call(method, path, body);
+    const o ={ method: method, credentials: 'same-origin', cache: 'no-store', headers: {} };
     if (body) { o.headers['Content-Type'] = 'application/json'; o.headers['X-Folio'] = '1'; o.body = JSON.stringify(body); }
     return fetch('api/' + path, o).then(function (r) {
       return r.json().catch(function () { return { ok: false, error: 'The server sent back something unexpected (HTTP ' + r.status + ').' }; })
