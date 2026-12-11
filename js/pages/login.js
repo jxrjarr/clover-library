@@ -41,7 +41,9 @@
                 <div class="collapse" data-only="signup" inert><div><label class="field">Email<input class="input" type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" disabled></label></div></div>
                 <div class="collapse is-open is-settled" data-only="login signup"><div><label class="field"><span data-pw-label>${c.pw}</span><input class="input" type="password" name="password" autocomplete="current-password" maxlength="200"></label></div></div>
                 <div class="collapse is-open is-settled" data-only="login signup"><div><div class="login-row"><label class="check"><input class="sr-only" type="checkbox" name="remember" checked><span class="check-box">${TICK}</span>Remember me</label><button type="button" class="linkish" data-forgot>Forgot password?</button></div></div></div>
-                <div class="collapse" data-only="forgot" inert><div><p class="login-note">Accounts are kept in this library’s MySQL database, and there is no reset email yet. Ask whoever runs Clover Library to set a new password for you: they can do it with <b>tools/reset_password.php</b>, as the README explains.</p></div></div>
+                <div class="collapse" data-only="forgot" inert><div><p class="login-note">${F.local
+                  ? U.raw('This online copy keeps accounts in your own browser, so there is no reset email. Make a new account, or use the demo account below. Everything you saved stays on this device only.')
+                  : U.raw('Accounts are kept in this library’s MySQL database, and there is no reset email yet. Ask whoever runs Clover Library to set a new password for you: they can do it with <b>tools/reset_password.php</b>, as the README explains.')}</p></div></div>
                 <div class="form-error" role="alert" hidden></div>
                 <div class="login-actions"><button class="btn btn--primary btn--xl" type="submit"><span class="btn-label" data-submit>${c.submit}</span>${U.spinner()}</button><button class="btn btn--xl" type="button" data-other><span data-bind>${c.other}</span></button></div>
               </div>
