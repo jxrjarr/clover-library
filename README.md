@@ -6,6 +6,17 @@ Clover Library is a working build of the Folio design handoff: rate books, shelv
 
 The app needs PHP 8.1 or newer and MySQL or MariaDB. XAMPP has both.
 
+### The quick way, on Windows with XAMPP
+
+1. Unzip the folder anywhere: right-click the zip and choose **Extract All**.
+2. Double-click **Start Clover Library** in the extracted folder.
+
+It starts MySQL if XAMPP's MySQL is not running yet, runs the site on PHP's own web server at http://localhost:8090, and opens it in the browser. If that port is taken it uses the next free one, and the window says which. Press a key in that window to stop the site. Windows may ask whether to run a file that came from the internet: choose **Run**.
+
+It looks for XAMPP in the XAMPP that holds this folder, then in `C:\xampp`, `D:\xampp` and `E:\xampp`. Set `XAMPP_HOME` to use XAMPP from somewhere else.
+
+### With Apache
+
 1. Put this whole folder in XAMPP's `htdocs` folder and name it `arolds-library`:
    - Windows: `C:\xampp\htdocs\arolds-library`
    - Mac: `/Applications/XAMPP/htdocs/arolds-library`
@@ -26,7 +37,11 @@ py -3 serve.py
 
 That serves the app at http://localhost:4173. Pass another port as the first argument, and use `python3 serve.py` on a Mac.
 
-`index.html` only sends you on to `index.php`. Opening the app straight from disk no longer works, and neither does the GitHub Pages copy, because neither one can run PHP.
+### The online copy, at https://clover-library.github.io
+
+GitHub Pages cannot run PHP or MySQL, so the online copy is the same app with `js/local.js` in place of the server. `index.html` loads it: it answers every request `api/` would, with the same rules, and keeps accounts, shelves, ratings, reviews and lists in each visitor's own browser (localStorage). Everyone who opens the online copy has a library of their own, and nothing they save reaches anyone else or this computer's MySQL.
+
+Served from this computer (localhost), `index.html` sends you on to `index.php`, the full version. To try the browser-only copy here, serve the folder as plain files under a name other than localhost, such as `py -3 -m http.server 8123` and then http://clover.localhost:8123.
 
 On the login page, **Use the demo account** signs you in as a member whose shelves are already filled. The demo account is made the first time someone uses it. You can also sign up, or browse the Top Charts and book pages without an account.
 
@@ -37,7 +52,7 @@ To read or change the code, open the `arolds-library` folder in Visual Studio Co
 | Path | What it holds |
 | --- | --- |
 | `index.php` | The page. Before sending it, PHP looks up who is signed in and the library's ratings, and puts them in the page |
-| `index.html` | Sends you on to `index.php` |
+| `index.html` | The online copy without a server (GitHub Pages); on localhost it sends you on to `index.php` |
 | `api/config.php` | Where MySQL is: host, port, user, password, database name |
 | `api/lib.php` | Shared server code: the connection, sign-in sessions, JSON replies, the library's numbers |
 | `api/schema.php` | The tables (made and updated by themselves), the copy of the book list in MySQL, the demo member |
@@ -49,6 +64,7 @@ To read or change the code, open the `arolds-library` folder in Visual Studio Co
 | `js/data.credits.js`, `js/data.seed.js` | Cover credits, and the demo account's sign-in |
 | `js/catalog.js` | The library's ratings, ranks, genres, search |
 | `js/store.js` | Accounts and everything a member saves. The only file that talks to `api/` |
+| `js/local.js` | The browser-only stand-in for `api/`, used by the online copy (`index.html`) |
 | `js/ui.js` | Shared pieces: poster headlines, clover ratings, shelf button, menus, sheets, toasts, sliders |
 | `js/shell.js` | Sidebar (tab bar on phones), search, notifications, account menu |
 | `js/pages/*.js` | One file per screen |
