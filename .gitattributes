@@ -1,0 +1,6 @@
+# Keep plain LF line endings in every checkout, on any system.
+* text=auto eol=lf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
