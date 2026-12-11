@@ -1,0 +1,4 @@
+# Only the endpoints are reachable over the web; the shared code and settings are not.
+<FilesMatch "^(lib|schema|config)\.php$">
+    Require all denied
+</FilesMatch>
